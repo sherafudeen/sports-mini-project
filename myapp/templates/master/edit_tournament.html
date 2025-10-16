@@ -1,0 +1,115 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+<!-- Bootstrap Icons (optional, for icons in input fields) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<div class="container mb-5">
+    <h1 class="h3 text-center mb-4 text-primary">Edit Your Event</h1>
+
+    <div class="card shadow border-0 col-lg-8 mx-auto  bg-light">
+        <div class="card-body p-5 bg-secondary rounded">
+            <h2 class="h5 text-secondary text-uppercase border-bottom pb-2 mb-4">Event Details</h2>
+            
+            <form method="POST" class="needs-validation" novalidate action="{% url 'update_tournament' %}">
+                {% csrf_token %}
+                <input type="hidden" value="{{ event.t_id }}" name="t_id">
+
+                <!-- Event Name -->
+                <div class="mb-4">
+                    <label for="name" class="form-label">Event Name</label>
+                    <div class="input-group">
+                        <input type="text" name="name" id="name" class="form-control shadow-sm" placeholder="Event name" required value="{{ event.name }}">
+                        <div class="invalid-feedback">Please provide the event name.</div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-4">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="description" id="description" class="form-control shadow-sm" rows="3" placeholder="Describe your event" required>{{ event.description }}</textarea>
+                    <div class="invalid-feedback">Please provide a description.</div>
+                </div>
+
+                <!-- Location -->
+                <div class="mb-4">
+                    <label for="location" class="form-label">Location</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                        <input type="text" name="location" id="location" class="form-control shadow-sm" placeholder="Event location" required value="{{ event.location }}">
+                        <div class="invalid-feedback">Please provide the location.</div>
+                    </div>
+                </div>
+
+                <!-- Date / Time / Amount -->
+                <div class="row mb-4">
+                    <!-- Date -->
+                    <div class="col-md-4">
+                        <label for="date" class="form-label">Date</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                            <input type="date" name="date" id="date" value="{{ event.date|date:'Y-m-d' }}" class="form-control shadow-sm" required>
+                            <div class="invalid-feedback">Select a date.</div>
+                        </div>
+                    </div>
+
+                    <!-- Time -->
+                    <div class="col-md-4">
+                        <label for="time" class="form-label">Time</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-clock"></i></span>
+                            <input type="time" name="time" id="time" class="form-control shadow-sm" required value="{{ event.time|time:'H:i' }}">
+                            <div class="invalid-feedback">Select a time.</div>
+                        </div>
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="col-md-4">
+                        <label for="amount" class="form-label">Amount</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-currency-dollar"></i></span>
+                            <input type="number" step="0.01" id="amount" name="amount" class="form-control shadow-sm" required value="{{ event.amount }}">
+                            <div class="invalid-feedback">Enter a valid amount.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary btn-lg w-100 shadow" style="background: linear-gradient(45deg, #007bff, #0056b3); transition: 0.3s;">
+                    <i class="bi bi-check-circle me-2"></i>Update Event
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>
+
+<!-- Set min date to today -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        if (dateInput) {
+            dateInput.setAttribute('min', today);
+        }
+    });
+</script>
+
+<!-- Bootstrap form validation script -->
+<script>
+    (() => {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>
+{% endblock content %}

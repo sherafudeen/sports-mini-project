@@ -1,0 +1,110 @@
+{% extends 'club/header.html' %}
+{% load static %}
+
+{% block content %}
+<div class="main" style="height: 80px;"></div>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <p class="text-muted">Join the action by reserving your tournament slot today!</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-gradient text-white text-center rounded-top-4" style="background: linear-gradient(to right, #007bff, #0056b3);">
+                    <h4 class="mb-0 fw-semibold">Tournament Booking</h4>
+                </div>
+                <div class="card-body p-4 bg-dark">
+                    <div class="row g-4">
+                        
+                        <!-- Booking Form -->
+                        <div class="col-md-5 border-end">
+                            <h5 class="text-light mb-4">Booking Form</h5>
+                            <form method="post" action="{% url 'book_page' %}" class="needs-validation" novalidate id="bookingForm">
+                                {% csrf_token %}
+                                <input type="hidden" name="t_id" value="{{ book.t_id }}">
+
+                                <div class="mb-3">
+                                    <label for="tournamentName" class="form-label">Tournament Name</label>
+                                    <input type="text" class="" id="tournamentName" value="{{ book.name }}" readonly>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="amount" class="form-label">Entry Fee</label>
+                                    <input type="number" class="" id="amount" name="amount" value="{{ book.amount }}" readonly>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="upi" class="form-label">UPI ID</label>
+                                    <input type="text" class="form-control" id="upi" name="upi" placeholder="please enter upi " required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid UPI ID (5 alphabets, 3 digits, and @ with 3 letters).
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary w-100 btn-lg">Confirm Booking</button>
+                            </form>
+                        </div>
+
+                        <!-- Tournament Info -->
+                        <div class="col-md-7">
+                            <h5 class="mb-4 text-light">Tournament Details</h5>
+                            <div class="p-3 bg-light rounded-3 border shadow-sm text-light">
+                                <h3 class="text-primary fw-bold">{{ book.name }}</h3>
+                                <p >{{ book.description }}</p>
+
+                                <ul class="list-unstyled mt-3 mb-3">
+                                    <li><i class="fa fa-map-marker-alt me-2 text-primary"></i><strong>Location:</strong> {{ book.location }}</li>
+                                   
+                                    <li><i class="fa fa-clock me-2 text-primary"></i><strong>Time:</strong> {{ book.time }}</li>
+                                    <li><i class="fa fa-calendar-alt me-2 text-primary"></i><strong>Date:</strong> {{ book.date }}</li>
+                                    <li><i class="fa fa-flag me-2 text-primary"></i><strong>Status:</strong> {{ book.status }}</li>
+                                </ul>
+
+                                <div class="text-end">
+                                    <span class="badge bg-success fs-5 px-3 py-2 text-dark">₹ {{ book.amount }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JS Validation -->
+<script>
+document.getElementById('bookingForm').addEventListener('submit', function(event) {
+    var upiField = document.getElementById('upi');
+    var upiValue = upiField.value;
+    var upiPattern = /^[a-zA-Z]{5}\d{3}@[a-zA-Z]{3}$/;
+
+    if (!upiPattern.test(upiValue)) {
+        upiField.setCustomValidity('Please provide a valid UPI ID (5 alphabets, 3 digits, and then @ with 3 letters).');
+        upiField.classList.add('is-invalid');
+        event.preventDefault();
+    } else {
+        upiField.setCustomValidity('');
+        upiField.classList.remove('is-invalid');
+    }
+});
+
+(function () {
+    'use strict';
+    var forms = document.querySelectorAll('.needs-validation');
+    Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+})();
+</script>
+{% endblock content %}

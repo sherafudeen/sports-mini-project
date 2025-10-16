@@ -1,0 +1,112 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-primary">
+        <i class="bi bi-chat-square-text-fill me-2"></i><b>Feedback Management</b>
+    </h2>
+
+   <div class="col-6 m-auto">
+  {% if messages %}
+    <div class="alert alert-success" role="alert" id="success-message">
+        {% for message in messages %}
+            {{ message }}
+        {% endfor %}
+    </div>
+    <script>
+        window.addEventListener('DOMContentLoaded', (event) => {
+            var messageElement = document.getElementById('success-message');
+            if (messageElement) {
+                setTimeout(function() {
+                    messageElement.style.display = 'none';
+                }, 3000);
+            }
+        });
+    </script>
+{% endif %}
+
+</div>
+
+    <div class="card shadow-lg border-0 rounded">
+        <div class="card-body">
+            
+
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col"><i class="bi bi-building me-1"></i>Club</th>
+                            <th scope="col"><i class="bi bi-chat-left-text me-1"></i>Feedback</th>
+                            <th scope="col" style="width: 25%;"><i class="bi bi-reply-fill me-1"></i>Reply</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>
+                                <strong>{{ i.club.name }}</strong><br>
+                                <span class="text-muted">{{ i.club.address }}</span><br>
+                                <small class="text-secondary"><i class="bi bi-calendar3 me-1"></i>{{ i.date|date:"F j, Y" }}</small>
+                            </td>
+                            <td><small>{{ i.feedback }}</small></td>
+                            <td>
+                                {% if i.reply == None %}
+                                    <div class="d-flex flex-column">
+                                        <span class="badge bg-warning text-dark mb-2">
+                                            <i class="bi bi-exclamation-circle me-1"></i>No reply yet
+                                        </span>
+                                        <button onclick="toggleReply('{{ forloop.counter }}')" class="btn btn-sm btn-outline-primary mb-2">
+                                            <i class="bi bi-pencil-square me-1"></i>Reply
+                                        </button>
+                                        <div id="fdiv-{{ forloop.counter }}" class="reply-form" style="display: none;">
+                                            <form method="post" action="/reply/" class="form-inline">
+                                                {% csrf_token %}
+                                                <input type="hidden" value="{{ i.fd_id }}" name="fd_id">
+                                                <textarea class="form-control mb-2" rows="3" name="reply" placeholder="Type your reply..." required style="resize: none;"></textarea>
+                                                <button type="submit" class="btn btn-sm btn-success">
+                                                    <i class="bi bi-send-fill me-1"></i>Submit
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <p class="mb-1 text-secondary text-center">{{ i.reply }}</p>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">
+                                <i class="bi bi-inbox me-1"></i>No feedback available.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleReply(counter) {
+        // Hide all reply forms
+        document.querySelectorAll('.reply-form').forEach(function (element) {
+            element.style.display = 'none';
+        });
+
+        // Show the reply form for the specific feedback item
+        const replyForm = document.getElementById('fdiv-' + counter);
+        if (replyForm.style.display === 'block') {
+            replyForm.style.display = 'none';
+        } else {
+            replyForm.style.display = 'block';
+        }
+    }
+</script>
+
+
+{% endblock content %}

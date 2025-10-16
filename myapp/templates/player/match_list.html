@@ -1,0 +1,51 @@
+{% extends 'club/header.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="main mt-3" style="height: 130px;"></div>
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-success">
+        <i class="bi bi-trophy-fill me-2"></i>Tournament Match Details
+    </h2>
+
+    {% if match %}
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered align-middle shadow-sm bg-white">
+                <thead class="table-success text-dark">
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col"><i class="bi bi-award me-1"></i>Tournament</th>
+                        <th scope="col"><i class="bi bi-calendar-event me-1"></i>Date & Time</th>
+                        <th scope="col"><i class="bi bi-geo-alt-fill me-1"></i>Location</th>
+                        <th scope="col"><i class="bi bi-calendar-check me-1"></i>Booking Date</th>
+                    </tr>
+                </thead>
+                <tbody class="text-dark">
+                    {% for i in match %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ i.tournament.name }}</td>
+                        <td>
+                            {{ i.tournament.date }}<br>
+                            <small>{{ i.tournament.time }}</small>
+                        </td>
+                        <td>{{ i.tournament.location }}</td>
+                        <td>
+                            <small class="text-primary">
+                                <i class="bi bi-clock me-1"></i>{{ i.booking_date }}
+                            </small>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-warning" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>No tournament bookings found.
+        </div>
+    {% endif %}
+</div>
+{% endblock content %}

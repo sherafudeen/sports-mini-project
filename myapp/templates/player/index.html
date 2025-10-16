@@ -1,0 +1,103 @@
+{% extends 'player/header.html' %}
+{% load static %}
+
+{% block content %}
+
+  <div class="hero overlay" style="background-image: url('{% static 'user/images/bg_3.jpg' %}');">
+
+   <!-- Sports Club Member Home Page - World Cup Event Section -->
+  <!-- Dark overlay -->
+  <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.6); z-index: 1;"></div>
+
+  <div class="container" style="position: relative; z-index: 2;">
+    <div class="row align-items-center">
+      <div class="col-lg-7 mx-auto text-center">
+        <h1 class="display-4 fw-bold mb-3"> World Cup Event</h1>
+        <p class="lead mb-4">Welcome to the biggest sports gathering of the year! Join us in celebrating athletic excellence and team spirit.</p>
+        <h2 class="fw-bold text-info"> <strong>{{ data.club.name }}</strong></h2>
+
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div>
+
+
+
+
+
+
+  <div class="latest-news">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 title-section">
+          <h2 class="heading">Latest News</h2>
+        </div>
+      </div>
+      <div class="row no-gutters">
+        <div class="col-md-4">
+          <div class="post-entry">
+            <a href="#">
+              <img src="{% static 'user/images/img_1.jpg' %}" alt="Image" class="img-fluid">
+            </a>
+            <div class="caption">
+              <div class="caption-inner">
+                <h3 class="mb-3">Romolu to stay at Real Nadrid?</h3>
+                <div class="author d-flex align-items-center">
+
+                  <div class="text">
+                    <h4>Mellissa Allison</h4>
+                    <span>May 19, 2020 &bullet; Sports</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="post-entry">
+            <a href="#">
+              <img src="{% static 'user/images/img_3.jpg' %}" alt="Image" class="img-fluid">
+            </a>
+            <div class="caption">
+              <div class="caption-inner">
+                <h3 class="mb-3">Kai Nets Double To Secure Comfortable Away Win</h3>
+                <div class="author d-flex align-items-center">
+
+                  <div class="text">
+                    <h4>Mellissa Allison</h4>
+                    <span>May 19, 2020 &bullet; Sports</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="post-entry">
+            <a href="#">
+              <img src="{% static 'user/images/img_2.jpg' %}" alt="Image" class="img-fluid">
+            </a>
+            <div class="caption">
+              <div class="caption-inner">
+                <h3 class="mb-3">Dogba set for Juvendu return?</h3>
+                <div class="author d-flex align-items-center">
+
+                  <div class="text">
+                    <h4>Mellissa Allison</h4>
+                    <span>May 19, 2020 &bullet; Sports</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+{% endblock content %}
+

@@ -1,0 +1,67 @@
+{% extends "Master/header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- Main container -->
+<div class="container mt-5">
+
+    <!-- Success Message Alert -->
+    <div class="col-md-8 mx-auto">
+        {% if messages %}
+            <div class="alert alert-success shadow-sm" role="alert" id="success-message">
+                {% for message in messages %}
+                    ✅ {{ message }}
+                {% endfor %}
+            </div>
+            <script>
+                window.addEventListener('DOMContentLoaded', () => {
+                    const messageElement = document.getElementById('success-message');
+                    if (messageElement) {
+                        setTimeout(() => {
+                            messageElement.style.display = 'none';
+                        }, 3000);
+                    }
+                });
+            </script>
+        {% endif %}
+    </div>
+
+    <!-- Card with Approved Clubs -->
+    <div class="card shadow-lg border-0">
+        <div class="card-header  text-dark text-center">
+            <h4>Approved Clubs List</h4>
+        </div>
+
+        <div class="card-body">
+            {% if data %}
+                <table class="table table-bordered table-hover text-center align-middle">
+                    <thead class="table-success">
+                        <tr>
+                            <th>🔢 SL No</th>
+                            <th> Club Name</th>
+                            <th> Contact Info</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for club in data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>🏷️ {{ club.name }}</td>
+                            <td>
+                                <strong>📞:</strong> {{ club.phone }}<br>
+                                <strong> 📧 :</strong> {{ club.email }}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="text-center mt-4">
+                    <h5 class="text-light bg-danger p-2 rounded">🚫 No approved clubs found.</h5>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
